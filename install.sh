@@ -25,7 +25,9 @@ if [ "$ok" = 1 ]; then
   curl -fsSL -o "$WORK/AETHER.zip" "$ZIPURL" || { echo "Download failed: check Wi-Fi and run the line again."; ok=0; }
 fi
 if [ "$ok" = 1 ]; then
-  unzip -q -o "$WORK/AETHER.zip" -d "$WORK" || { echo "Download damaged: run the line again."; ok=0; }
+  # a-Shell's sh cannot find `unzip`, so unpack with python3 (a helper file, not -c)
+  printf 'import sys, zipfile\nzipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])\n' > "$WORK/unz.py"
+  python3 "$WORK/unz.py" "$WORK/AETHER.zip" "$WORK" || { echo "Unzip failed: run the line again."; ok=0; }
 fi
 
 SRC=""
