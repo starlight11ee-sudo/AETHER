@@ -48,5 +48,7 @@ fi
 
 rm -rf "$WORK"
 if [ "$ok" = 1 ]; then
-  echo "Installed. Type aether and press Return."
+  echo "Installed. Opening AETHER... (next time just type: aether)"
+  # stdin from /dev/null: this script itself is the pipe, AETHER must not read it
+  python3 "$DOCS/bin/aether" < /dev/null
 fi
